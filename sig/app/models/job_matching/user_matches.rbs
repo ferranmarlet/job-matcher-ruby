@@ -1,0 +1,18 @@
+module JobMatching
+  class UserMatches < Data
+    attr_reader user: ::User
+    attr_reader matches: Array[Match]
+    attr_reader error: String?
+    attr_reader skipped_reason: String?
+
+    def self.new: (user: ::User, matches: Array[Match], error: String?, skipped_reason: String?) -> UserMatches
+                | (::User user, Array[Match] matches, String? error, String? skipped_reason) -> UserMatches
+
+    def self.matched: (::User user, Array[Match] matches) -> UserMatches
+    def self.failed: (::User user, String error) -> UserMatches
+    def self.skipped: (::User user, String reason) -> UserMatches
+
+    def failed?: () -> bool
+    def as_json: (*untyped) -> Hash[String, untyped]
+  end
+end

@@ -1,5 +1,5 @@
 module JobMatching
-  UserMatches = Data.define(:user, :matches, :error, :skipped_reason) do
+  class UserMatches < Data.define(:user, :matches, :error, :skipped_reason)
     def self.matched(user, matches)
       new(user: user, matches: matches, error: nil, skipped_reason: nil)
     end

@@ -1,0 +1,13 @@
+module JobMatching
+  class Match < Data
+    attr_reader job_posting: ::JobPosting
+    attr_reader score: Integer
+    attr_reader reasons: String
+    attr_reader gaps: String
+
+    def self.new: (job_posting: ::JobPosting, score: Integer, reasons: String, gaps: String) -> Match
+                | (::JobPosting job_posting, Integer score, String reasons, String gaps) -> Match
+
+    def as_json: (*untyped) -> Hash[Symbol, untyped]
+  end
+end

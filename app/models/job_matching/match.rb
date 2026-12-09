@@ -1,5 +1,5 @@
 module JobMatching
-  Match = Data.define(:job_posting, :score, :reasons, :gaps) do
+  class Match < Data.define(:job_posting, :score, :reasons, :gaps)
     def as_json(*)
       {
         job_posting_id: job_posting.id,
