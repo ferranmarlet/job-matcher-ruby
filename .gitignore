@@ -36,3 +36,6 @@
 /terraform/.terraform/
 /terraform/*.tfstate
 /terraform/*.tfstate.*
+
+# Ignore gem signatures installed by rbs collection.
+/.gem_rbs_collection/

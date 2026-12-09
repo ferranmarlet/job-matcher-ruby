@@ -1,0 +1,300 @@
+# resolve-type-names: false
+
+class ::User < ::ApplicationRecord
+  extend ::ActiveRecord::Base::ClassMethods[::User, ::User::ActiveRecord_Relation, ::String]
+
+  module ::User::GeneratedAttributeMethods
+    def id: () -> ::String
+
+    def id=: (::String) -> ::String
+
+    def id?: () -> bool
+
+    def id_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def id_change: () -> [ ::String?, ::String? ]
+
+    def id_will_change!: () -> void
+
+    def id_was: () -> ::String?
+
+    def id_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def id_previous_change: () -> ::Array[::String?]?
+
+    def id_previously_was: () -> ::String?
+
+    def id_before_last_save: () -> ::String?
+
+    def id_change_to_be_saved: () -> ::Array[::String?]?
+
+    def id_in_database: () -> ::String?
+
+    def saved_change_to_id: () -> ::Array[::String?]?
+
+    def saved_change_to_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_id!: () -> void
+
+    def clear_id_change: () -> void
+
+    def id_before_type_cast: () -> ::String
+
+    def id_for_database: () -> ::String
+
+    def external_id: () -> ::String
+
+    def external_id=: (::String) -> ::String
+
+    def external_id?: () -> bool
+
+    def external_id_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def external_id_change: () -> [ ::String?, ::String? ]
+
+    def external_id_will_change!: () -> void
+
+    def external_id_was: () -> ::String?
+
+    def external_id_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def external_id_previous_change: () -> ::Array[::String?]?
+
+    def external_id_previously_was: () -> ::String?
+
+    def external_id_before_last_save: () -> ::String?
+
+    def external_id_change_to_be_saved: () -> ::Array[::String?]?
+
+    def external_id_in_database: () -> ::String?
+
+    def saved_change_to_external_id: () -> ::Array[::String?]?
+
+    def saved_change_to_external_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_external_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_external_id!: () -> void
+
+    def clear_external_id_change: () -> void
+
+    def external_id_before_type_cast: () -> ::String
+
+    def external_id_for_database: () -> ::String
+
+    def created_at: () -> untyped
+
+    def created_at=: (untyped) -> untyped
+
+    def created_at?: () -> bool
+
+    def created_at_changed?: (?from: untyped, ?to: untyped) -> bool
+
+    def created_at_change: () -> [ untyped, untyped ]
+
+    def created_at_will_change!: () -> void
+
+    def created_at_was: () -> untyped
+
+    def created_at_previously_changed?: (?from: untyped, ?to: untyped) -> bool
+
+    def created_at_previous_change: () -> ::Array[untyped]?
+
+    def created_at_previously_was: () -> untyped
+
+    def created_at_before_last_save: () -> untyped
+
+    def created_at_change_to_be_saved: () -> ::Array[untyped]?
+
+    def created_at_in_database: () -> untyped
+
+    def saved_change_to_created_at: () -> ::Array[untyped]?
+
+    def saved_change_to_created_at?: (?from: untyped, ?to: untyped) -> bool
+
+    def will_save_change_to_created_at?: (?from: untyped, ?to: untyped) -> bool
+
+    def restore_created_at!: () -> void
+
+    def clear_created_at_change: () -> void
+
+    def created_at_before_type_cast: () -> untyped
+
+    def created_at_for_database: () -> untyped
+
+    def auto_analysis_enabled: () -> bool
+
+    def auto_analysis_enabled=: (bool) -> bool
+
+    def auto_analysis_enabled?: () -> bool
+
+    def auto_analysis_enabled_changed?: (?from: bool?, ?to: bool?) -> bool
+
+    def auto_analysis_enabled_change: () -> [ bool?, bool? ]
+
+    def auto_analysis_enabled_will_change!: () -> void
+
+    def auto_analysis_enabled_was: () -> bool?
+
+    def auto_analysis_enabled_previously_changed?: (?from: bool?, ?to: bool?) -> bool
+
+    def auto_analysis_enabled_previous_change: () -> ::Array[bool?]?
+
+    def auto_analysis_enabled_previously_was: () -> bool?
+
+    def auto_analysis_enabled_before_last_save: () -> bool?
+
+    def auto_analysis_enabled_change_to_be_saved: () -> ::Array[bool?]?
+
+    def auto_analysis_enabled_in_database: () -> bool?
+
+    def saved_change_to_auto_analysis_enabled: () -> ::Array[bool?]?
+
+    def saved_change_to_auto_analysis_enabled?: (?from: bool?, ?to: bool?) -> bool
+
+    def will_save_change_to_auto_analysis_enabled?: (?from: bool?, ?to: bool?) -> bool
+
+    def restore_auto_analysis_enabled!: () -> void
+
+    def clear_auto_analysis_enabled_change: () -> void
+
+    def auto_analysis_enabled_before_type_cast: () -> bool
+
+    def auto_analysis_enabled_for_database: () -> bool
+
+    def email: () -> ::String
+
+    def email=: (::String) -> ::String
+
+    def email?: () -> bool
+
+    def email_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def email_change: () -> [ ::String?, ::String? ]
+
+    def email_will_change!: () -> void
+
+    def email_was: () -> ::String?
+
+    def email_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def email_previous_change: () -> ::Array[::String?]?
+
+    def email_previously_was: () -> ::String?
+
+    def email_before_last_save: () -> ::String?
+
+    def email_change_to_be_saved: () -> ::Array[::String?]?
+
+    def email_in_database: () -> ::String?
+
+    def saved_change_to_email: () -> ::Array[::String?]?
+
+    def saved_change_to_email?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_email?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_email!: () -> void
+
+    def clear_email_change: () -> void
+
+    def email_before_type_cast: () -> ::String
+
+    def email_for_database: () -> ::String
+  end
+  include ::User::GeneratedAttributeMethods
+  module ::User::GeneratedAliasAttributeMethods
+    include ::User::GeneratedAttributeMethods
+
+    alias id_value id
+
+    alias id_value= id=
+
+    alias id_value? id?
+
+    alias id_value_changed? id_changed?
+
+    alias id_value_change id_change
+
+    alias id_value_will_change! id_will_change!
+
+    alias id_value_was id_was
+
+    alias id_value_previously_changed? id_previously_changed?
+
+    alias id_value_previous_change id_previous_change
+
+    alias id_value_previously_was id_previously_was
+
+    alias id_value_before_last_save id_before_last_save
+
+    alias id_value_change_to_be_saved id_change_to_be_saved
+
+    alias id_value_in_database id_in_database
+
+    alias saved_change_to_id_value saved_change_to_id
+
+    alias saved_change_to_id_value? saved_change_to_id?
+
+    alias will_save_change_to_id_value? will_save_change_to_id?
+
+    alias restore_id_value! restore_id!
+
+    alias clear_id_value_change clear_id_change
+
+    alias id_value_before_type_cast id_before_type_cast
+
+    alias id_value_for_database id_for_database
+  end
+  include ::User::GeneratedAliasAttributeMethods
+
+  def resume: () -> ::Resume?
+  def resume=: (::Resume?) -> ::Resume?
+  def build_resume: (?untyped) -> ::Resume
+  def create_resume: (?untyped) -> ::Resume
+  def create_resume!: (?untyped) -> ::Resume
+  def reload_resume: () -> ::Resume?
+
+  module ::User::GeneratedAssociationMethods
+  end
+  include ::User::GeneratedAssociationMethods
+
+  def self.with_auto_analysis: () -> ::User::ActiveRecord_Relation
+
+  module ::User::GeneratedRelationMethods
+    def with_auto_analysis: () -> ::User::ActiveRecord_Relation
+  end
+
+  class ::User::ActiveRecord_Relation < ::ActiveRecord::Relation
+    include ::Enumerable[::User]
+    include ::User::GeneratedRelationMethods
+    include ::ActiveRecord::Relation::Methods[::User, ::String]
+  end
+
+  class ::User::ActiveRecord_Associations_CollectionProxy < ::ActiveRecord::Associations::CollectionProxy
+    include ::Enumerable[::User]
+    include ::User::GeneratedRelationMethods
+    include ::ActiveRecord::Relation::Methods[::User, ::String]
+
+    def build: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::User
+             | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::User]
+    def create: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::User
+              | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::User]
+    def create!: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::User
+               | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::User]
+    def reload: () -> ::Array[::User]
+
+    def replace: (::Array[::User]) -> void
+    def delete: (*::User | ::String) -> ::Array[::User]
+    def destroy: (*::User | ::String) -> ::Array[::User]
+    def <<: (*::User | ::Array[::User]) -> self
+    def prepend: (*::User | ::Array[::User]) -> self
+  end
+end
+
+class ::ApplicationRecord < ::ActiveRecord::Base
+end
+class ::Resume < ::ApplicationRecord
+end

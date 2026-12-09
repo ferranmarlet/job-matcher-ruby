@@ -1,0 +1,662 @@
+# resolve-type-names: false
+
+class ::JobPosting < ::ApplicationRecord
+  extend ::ActiveRecord::Base::ClassMethods[::JobPosting, ::JobPosting::ActiveRecord_Relation, ::String]
+
+  module ::JobPosting::GeneratedAttributeMethods
+    def id: () -> ::String
+
+    def id=: (::String) -> ::String
+
+    def id?: () -> bool
+
+    def id_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def id_change: () -> [ ::String?, ::String? ]
+
+    def id_will_change!: () -> void
+
+    def id_was: () -> ::String?
+
+    def id_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def id_previous_change: () -> ::Array[::String?]?
+
+    def id_previously_was: () -> ::String?
+
+    def id_before_last_save: () -> ::String?
+
+    def id_change_to_be_saved: () -> ::Array[::String?]?
+
+    def id_in_database: () -> ::String?
+
+    def saved_change_to_id: () -> ::Array[::String?]?
+
+    def saved_change_to_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_id!: () -> void
+
+    def clear_id_change: () -> void
+
+    def id_before_type_cast: () -> ::String
+
+    def id_for_database: () -> ::String
+
+    def title: () -> ::String
+
+    def title=: (::String) -> ::String
+
+    def title?: () -> bool
+
+    def title_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def title_change: () -> [ ::String?, ::String? ]
+
+    def title_will_change!: () -> void
+
+    def title_was: () -> ::String?
+
+    def title_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def title_previous_change: () -> ::Array[::String?]?
+
+    def title_previously_was: () -> ::String?
+
+    def title_before_last_save: () -> ::String?
+
+    def title_change_to_be_saved: () -> ::Array[::String?]?
+
+    def title_in_database: () -> ::String?
+
+    def saved_change_to_title: () -> ::Array[::String?]?
+
+    def saved_change_to_title?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_title?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_title!: () -> void
+
+    def clear_title_change: () -> void
+
+    def title_before_type_cast: () -> ::String
+
+    def title_for_database: () -> ::String
+
+    def company: () -> ::String?
+
+    def company=: (::String?) -> ::String?
+
+    def company?: () -> bool
+
+    def company_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def company_change: () -> [ ::String?, ::String? ]
+
+    def company_will_change!: () -> void
+
+    def company_was: () -> ::String?
+
+    def company_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def company_previous_change: () -> ::Array[::String?]?
+
+    def company_previously_was: () -> ::String?
+
+    def company_before_last_save: () -> ::String?
+
+    def company_change_to_be_saved: () -> ::Array[::String?]?
+
+    def company_in_database: () -> ::String?
+
+    def saved_change_to_company: () -> ::Array[::String?]?
+
+    def saved_change_to_company?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_company?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_company!: () -> void
+
+    def clear_company_change: () -> void
+
+    def company_before_type_cast: () -> ::String?
+
+    def company_for_database: () -> ::String?
+
+    def location: () -> ::String?
+
+    def location=: (::String?) -> ::String?
+
+    def location?: () -> bool
+
+    def location_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def location_change: () -> [ ::String?, ::String? ]
+
+    def location_will_change!: () -> void
+
+    def location_was: () -> ::String?
+
+    def location_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def location_previous_change: () -> ::Array[::String?]?
+
+    def location_previously_was: () -> ::String?
+
+    def location_before_last_save: () -> ::String?
+
+    def location_change_to_be_saved: () -> ::Array[::String?]?
+
+    def location_in_database: () -> ::String?
+
+    def saved_change_to_location: () -> ::Array[::String?]?
+
+    def saved_change_to_location?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_location?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_location!: () -> void
+
+    def clear_location_change: () -> void
+
+    def location_before_type_cast: () -> ::String?
+
+    def location_for_database: () -> ::String?
+
+    def work_mode: () -> ::String?
+
+    def work_mode=: (::String?) -> ::String?
+
+    def work_mode?: () -> bool
+
+    def work_mode_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def work_mode_change: () -> [ ::String?, ::String? ]
+
+    def work_mode_will_change!: () -> void
+
+    def work_mode_was: () -> ::String?
+
+    def work_mode_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def work_mode_previous_change: () -> ::Array[::String?]?
+
+    def work_mode_previously_was: () -> ::String?
+
+    def work_mode_before_last_save: () -> ::String?
+
+    def work_mode_change_to_be_saved: () -> ::Array[::String?]?
+
+    def work_mode_in_database: () -> ::String?
+
+    def saved_change_to_work_mode: () -> ::Array[::String?]?
+
+    def saved_change_to_work_mode?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_work_mode?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_work_mode!: () -> void
+
+    def clear_work_mode_change: () -> void
+
+    def work_mode_before_type_cast: () -> ::String?
+
+    def work_mode_for_database: () -> ::String?
+
+    def seniority: () -> ::String?
+
+    def seniority=: (::String?) -> ::String?
+
+    def seniority?: () -> bool
+
+    def seniority_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def seniority_change: () -> [ ::String?, ::String? ]
+
+    def seniority_will_change!: () -> void
+
+    def seniority_was: () -> ::String?
+
+    def seniority_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def seniority_previous_change: () -> ::Array[::String?]?
+
+    def seniority_previously_was: () -> ::String?
+
+    def seniority_before_last_save: () -> ::String?
+
+    def seniority_change_to_be_saved: () -> ::Array[::String?]?
+
+    def seniority_in_database: () -> ::String?
+
+    def saved_change_to_seniority: () -> ::Array[::String?]?
+
+    def saved_change_to_seniority?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_seniority?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_seniority!: () -> void
+
+    def clear_seniority_change: () -> void
+
+    def seniority_before_type_cast: () -> ::String?
+
+    def seniority_for_database: () -> ::String?
+
+    def salary_min: () -> ::Integer?
+
+    def salary_min=: (::Integer?) -> ::Integer?
+
+    def salary_min?: () -> bool
+
+    def salary_min_changed?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def salary_min_change: () -> [ ::Integer?, ::Integer? ]
+
+    def salary_min_will_change!: () -> void
+
+    def salary_min_was: () -> ::Integer?
+
+    def salary_min_previously_changed?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def salary_min_previous_change: () -> ::Array[::Integer?]?
+
+    def salary_min_previously_was: () -> ::Integer?
+
+    def salary_min_before_last_save: () -> ::Integer?
+
+    def salary_min_change_to_be_saved: () -> ::Array[::Integer?]?
+
+    def salary_min_in_database: () -> ::Integer?
+
+    def saved_change_to_salary_min: () -> ::Array[::Integer?]?
+
+    def saved_change_to_salary_min?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def will_save_change_to_salary_min?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def restore_salary_min!: () -> void
+
+    def clear_salary_min_change: () -> void
+
+    def salary_min_before_type_cast: () -> ::Integer?
+
+    def salary_min_for_database: () -> ::Integer?
+
+    def salary_max: () -> ::Integer?
+
+    def salary_max=: (::Integer?) -> ::Integer?
+
+    def salary_max?: () -> bool
+
+    def salary_max_changed?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def salary_max_change: () -> [ ::Integer?, ::Integer? ]
+
+    def salary_max_will_change!: () -> void
+
+    def salary_max_was: () -> ::Integer?
+
+    def salary_max_previously_changed?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def salary_max_previous_change: () -> ::Array[::Integer?]?
+
+    def salary_max_previously_was: () -> ::Integer?
+
+    def salary_max_before_last_save: () -> ::Integer?
+
+    def salary_max_change_to_be_saved: () -> ::Array[::Integer?]?
+
+    def salary_max_in_database: () -> ::Integer?
+
+    def saved_change_to_salary_max: () -> ::Array[::Integer?]?
+
+    def saved_change_to_salary_max?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def will_save_change_to_salary_max?: (?from: ::Integer?, ?to: ::Integer?) -> bool
+
+    def restore_salary_max!: () -> void
+
+    def clear_salary_max_change: () -> void
+
+    def salary_max_before_type_cast: () -> ::Integer?
+
+    def salary_max_for_database: () -> ::Integer?
+
+    def salary_currency: () -> ::String?
+
+    def salary_currency=: (::String?) -> ::String?
+
+    def salary_currency?: () -> bool
+
+    def salary_currency_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def salary_currency_change: () -> [ ::String?, ::String? ]
+
+    def salary_currency_will_change!: () -> void
+
+    def salary_currency_was: () -> ::String?
+
+    def salary_currency_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def salary_currency_previous_change: () -> ::Array[::String?]?
+
+    def salary_currency_previously_was: () -> ::String?
+
+    def salary_currency_before_last_save: () -> ::String?
+
+    def salary_currency_change_to_be_saved: () -> ::Array[::String?]?
+
+    def salary_currency_in_database: () -> ::String?
+
+    def saved_change_to_salary_currency: () -> ::Array[::String?]?
+
+    def saved_change_to_salary_currency?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_salary_currency?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_salary_currency!: () -> void
+
+    def clear_salary_currency_change: () -> void
+
+    def salary_currency_before_type_cast: () -> ::String?
+
+    def salary_currency_for_database: () -> ::String?
+
+    def source_url: () -> ::String
+
+    def source_url=: (::String) -> ::String
+
+    def source_url?: () -> bool
+
+    def source_url_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def source_url_change: () -> [ ::String?, ::String? ]
+
+    def source_url_will_change!: () -> void
+
+    def source_url_was: () -> ::String?
+
+    def source_url_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def source_url_previous_change: () -> ::Array[::String?]?
+
+    def source_url_previously_was: () -> ::String?
+
+    def source_url_before_last_save: () -> ::String?
+
+    def source_url_change_to_be_saved: () -> ::Array[::String?]?
+
+    def source_url_in_database: () -> ::String?
+
+    def saved_change_to_source_url: () -> ::Array[::String?]?
+
+    def saved_change_to_source_url?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_source_url?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_source_url!: () -> void
+
+    def clear_source_url_change: () -> void
+
+    def source_url_before_type_cast: () -> ::String
+
+    def source_url_for_database: () -> ::String
+
+    def status: () -> ::String
+
+    def status=: (::String) -> ::String
+
+    def status?: () -> bool
+
+    def status_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def status_change: () -> [ ::String?, ::String? ]
+
+    def status_will_change!: () -> void
+
+    def status_was: () -> ::String?
+
+    def status_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def status_previous_change: () -> ::Array[::String?]?
+
+    def status_previously_was: () -> ::String?
+
+    def status_before_last_save: () -> ::String?
+
+    def status_change_to_be_saved: () -> ::Array[::String?]?
+
+    def status_in_database: () -> ::String?
+
+    def saved_change_to_status: () -> ::Array[::String?]?
+
+    def saved_change_to_status?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_status?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_status!: () -> void
+
+    def clear_status_change: () -> void
+
+    def status_before_type_cast: () -> ::String
+
+    def status_for_database: () -> ::String
+
+    def discovered_at: () -> untyped
+
+    def discovered_at=: (untyped) -> untyped
+
+    def discovered_at?: () -> bool
+
+    def discovered_at_changed?: (?from: untyped, ?to: untyped) -> bool
+
+    def discovered_at_change: () -> [ untyped, untyped ]
+
+    def discovered_at_will_change!: () -> void
+
+    def discovered_at_was: () -> untyped
+
+    def discovered_at_previously_changed?: (?from: untyped, ?to: untyped) -> bool
+
+    def discovered_at_previous_change: () -> ::Array[untyped]?
+
+    def discovered_at_previously_was: () -> untyped
+
+    def discovered_at_before_last_save: () -> untyped
+
+    def discovered_at_change_to_be_saved: () -> ::Array[untyped]?
+
+    def discovered_at_in_database: () -> untyped
+
+    def saved_change_to_discovered_at: () -> ::Array[untyped]?
+
+    def saved_change_to_discovered_at?: (?from: untyped, ?to: untyped) -> bool
+
+    def will_save_change_to_discovered_at?: (?from: untyped, ?to: untyped) -> bool
+
+    def restore_discovered_at!: () -> void
+
+    def clear_discovered_at_change: () -> void
+
+    def discovered_at_before_type_cast: () -> untyped
+
+    def discovered_at_for_database: () -> untyped
+
+    def external_id: () -> ::String?
+
+    def external_id=: (::String?) -> ::String?
+
+    def external_id?: () -> bool
+
+    def external_id_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def external_id_change: () -> [ ::String?, ::String? ]
+
+    def external_id_will_change!: () -> void
+
+    def external_id_was: () -> ::String?
+
+    def external_id_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def external_id_previous_change: () -> ::Array[::String?]?
+
+    def external_id_previously_was: () -> ::String?
+
+    def external_id_before_last_save: () -> ::String?
+
+    def external_id_change_to_be_saved: () -> ::Array[::String?]?
+
+    def external_id_in_database: () -> ::String?
+
+    def saved_change_to_external_id: () -> ::Array[::String?]?
+
+    def saved_change_to_external_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_external_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_external_id!: () -> void
+
+    def clear_external_id_change: () -> void
+
+    def external_id_before_type_cast: () -> ::String?
+
+    def external_id_for_database: () -> ::String?
+
+    def external_source_id: () -> ::String
+
+    def external_source_id=: (::String) -> ::String
+
+    def external_source_id?: () -> bool
+
+    def external_source_id_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def external_source_id_change: () -> [ ::String?, ::String? ]
+
+    def external_source_id_will_change!: () -> void
+
+    def external_source_id_was: () -> ::String?
+
+    def external_source_id_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def external_source_id_previous_change: () -> ::Array[::String?]?
+
+    def external_source_id_previously_was: () -> ::String?
+
+    def external_source_id_before_last_save: () -> ::String?
+
+    def external_source_id_change_to_be_saved: () -> ::Array[::String?]?
+
+    def external_source_id_in_database: () -> ::String?
+
+    def saved_change_to_external_source_id: () -> ::Array[::String?]?
+
+    def saved_change_to_external_source_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_external_source_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_external_source_id!: () -> void
+
+    def clear_external_source_id_change: () -> void
+
+    def external_source_id_before_type_cast: () -> ::String
+
+    def external_source_id_for_database: () -> ::String
+  end
+  include ::JobPosting::GeneratedAttributeMethods
+  module ::JobPosting::GeneratedAliasAttributeMethods
+    include ::JobPosting::GeneratedAttributeMethods
+
+    alias id_value id
+
+    alias id_value= id=
+
+    alias id_value? id?
+
+    alias id_value_changed? id_changed?
+
+    alias id_value_change id_change
+
+    alias id_value_will_change! id_will_change!
+
+    alias id_value_was id_was
+
+    alias id_value_previously_changed? id_previously_changed?
+
+    alias id_value_previous_change id_previous_change
+
+    alias id_value_previously_was id_previously_was
+
+    alias id_value_before_last_save id_before_last_save
+
+    alias id_value_change_to_be_saved id_change_to_be_saved
+
+    alias id_value_in_database id_in_database
+
+    alias saved_change_to_id_value saved_change_to_id
+
+    alias saved_change_to_id_value? saved_change_to_id?
+
+    alias will_save_change_to_id_value? will_save_change_to_id?
+
+    alias restore_id_value! restore_id!
+
+    alias clear_id_value_change clear_id_change
+
+    alias id_value_before_type_cast id_before_type_cast
+
+    alias id_value_for_database id_for_database
+  end
+  include ::JobPosting::GeneratedAliasAttributeMethods
+  def skills: () -> ::JobPostingSkill::ActiveRecord_Associations_CollectionProxy
+  def skills=: (::JobPostingSkill::ActiveRecord_Associations_CollectionProxy | ::Array[::JobPostingSkill]) -> (::JobPostingSkill::ActiveRecord_Associations_CollectionProxy | ::Array[::JobPostingSkill])
+  def skill_ids: () -> ::Array[[ ::String, ::String ]]
+  def skill_ids=: (::Array[[ ::String, ::String ]]) -> ::Array[[ ::String, ::String ]]
+
+  module ::JobPosting::GeneratedAssociationMethods
+  end
+  include ::JobPosting::GeneratedAssociationMethods
+
+  def self.currently_open: () -> ::JobPosting::ActiveRecord_Relation
+  def self.discovered_since: (untyped time) -> ::JobPosting::ActiveRecord_Relation
+
+  module ::JobPosting::GeneratedRelationMethods
+    def currently_open: () -> ::JobPosting::ActiveRecord_Relation
+
+    def discovered_since: (untyped time) -> ::JobPosting::ActiveRecord_Relation
+  end
+
+  class ::JobPosting::ActiveRecord_Relation < ::ActiveRecord::Relation
+    include ::Enumerable[::JobPosting]
+    include ::JobPosting::GeneratedRelationMethods
+    include ::ActiveRecord::Relation::Methods[::JobPosting, ::String]
+  end
+
+  class ::JobPosting::ActiveRecord_Associations_CollectionProxy < ::ActiveRecord::Associations::CollectionProxy
+    include ::Enumerable[::JobPosting]
+    include ::JobPosting::GeneratedRelationMethods
+    include ::ActiveRecord::Relation::Methods[::JobPosting, ::String]
+
+    def build: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::JobPosting
+             | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::JobPosting]
+    def create: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::JobPosting
+              | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::JobPosting]
+    def create!: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::JobPosting
+               | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::JobPosting]
+    def reload: () -> ::Array[::JobPosting]
+
+    def replace: (::Array[::JobPosting]) -> void
+    def delete: (*::JobPosting | ::String) -> ::Array[::JobPosting]
+    def destroy: (*::JobPosting | ::String) -> ::Array[::JobPosting]
+    def <<: (*::JobPosting | ::Array[::JobPosting]) -> self
+    def prepend: (*::JobPosting | ::Array[::JobPosting]) -> self
+  end
+end
+
+class ::ApplicationRecord < ::ActiveRecord::Base
+end
+class ::JobPostingSkill < ::ApplicationRecord
+end
+class ::JobPostingSkill::ActiveRecord_Associations_CollectionProxy < ::ActiveRecord::Associations::CollectionProxy
+end

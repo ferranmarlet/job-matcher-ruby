@@ -1,0 +1,137 @@
+# resolve-type-names: false
+
+class ::JobPostingSkill < ::ApplicationRecord
+  extend ::ActiveRecord::Base::ClassMethods[::JobPostingSkill, ::JobPostingSkill::ActiveRecord_Relation, [ ::String, ::String ]]
+
+  module ::JobPostingSkill::GeneratedAttributeMethods
+    def job_posting_id: () -> ::String
+
+    def job_posting_id=: (::String) -> ::String
+
+    def job_posting_id?: () -> bool
+
+    def job_posting_id_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def job_posting_id_change: () -> [ ::String?, ::String? ]
+
+    def job_posting_id_will_change!: () -> void
+
+    def job_posting_id_was: () -> ::String?
+
+    def job_posting_id_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def job_posting_id_previous_change: () -> ::Array[::String?]?
+
+    def job_posting_id_previously_was: () -> ::String?
+
+    def job_posting_id_before_last_save: () -> ::String?
+
+    def job_posting_id_change_to_be_saved: () -> ::Array[::String?]?
+
+    def job_posting_id_in_database: () -> ::String?
+
+    def saved_change_to_job_posting_id: () -> ::Array[::String?]?
+
+    def saved_change_to_job_posting_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_job_posting_id?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_job_posting_id!: () -> void
+
+    def clear_job_posting_id_change: () -> void
+
+    def job_posting_id_before_type_cast: () -> ::String
+
+    def job_posting_id_for_database: () -> ::String
+
+    def skill: () -> ::String
+
+    def skill=: (::String) -> ::String
+
+    def skill?: () -> bool
+
+    def skill_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def skill_change: () -> [ ::String?, ::String? ]
+
+    def skill_will_change!: () -> void
+
+    def skill_was: () -> ::String?
+
+    def skill_previously_changed?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def skill_previous_change: () -> ::Array[::String?]?
+
+    def skill_previously_was: () -> ::String?
+
+    def skill_before_last_save: () -> ::String?
+
+    def skill_change_to_be_saved: () -> ::Array[::String?]?
+
+    def skill_in_database: () -> ::String?
+
+    def saved_change_to_skill: () -> ::Array[::String?]?
+
+    def saved_change_to_skill?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def will_save_change_to_skill?: (?from: ::String?, ?to: ::String?) -> bool
+
+    def restore_skill!: () -> void
+
+    def clear_skill_change: () -> void
+
+    def skill_before_type_cast: () -> ::String
+
+    def skill_for_database: () -> ::String
+  end
+  include ::JobPostingSkill::GeneratedAttributeMethods
+  module ::JobPostingSkill::GeneratedAliasAttributeMethods
+    include ::JobPostingSkill::GeneratedAttributeMethods
+  end
+  include ::JobPostingSkill::GeneratedAliasAttributeMethods
+
+  def job_posting: () -> ::JobPosting
+  def job_posting=: (::JobPosting?) -> ::JobPosting?
+  def reload_job_posting: () -> ::JobPosting?
+  def build_job_posting: (?untyped) -> ::JobPosting
+  def create_job_posting: (?untyped) -> ::JobPosting
+  def create_job_posting!: (?untyped) -> ::JobPosting
+
+  module ::JobPostingSkill::GeneratedAssociationMethods
+  end
+  include ::JobPostingSkill::GeneratedAssociationMethods
+
+  module ::JobPostingSkill::GeneratedRelationMethods
+  end
+
+  class ::JobPostingSkill::ActiveRecord_Relation < ::ActiveRecord::Relation
+    include ::Enumerable[::JobPostingSkill]
+    include ::JobPostingSkill::GeneratedRelationMethods
+    include ::ActiveRecord::Relation::Methods[::JobPostingSkill, [ ::String, ::String ]]
+  end
+
+  class ::JobPostingSkill::ActiveRecord_Associations_CollectionProxy < ::ActiveRecord::Associations::CollectionProxy
+    include ::Enumerable[::JobPostingSkill]
+    include ::JobPostingSkill::GeneratedRelationMethods
+    include ::ActiveRecord::Relation::Methods[::JobPostingSkill, [ ::String, ::String ]]
+
+    def build: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::JobPostingSkill
+             | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::JobPostingSkill]
+    def create: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::JobPostingSkill
+              | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::JobPostingSkill]
+    def create!: (?::ActiveRecord::Associations::CollectionProxy::_EachPair attributes) ?{ () -> untyped } -> ::JobPostingSkill
+               | (::Array[::ActiveRecord::Associations::CollectionProxy::_EachPair] attributes) ?{ () -> untyped } -> ::Array[::JobPostingSkill]
+    def reload: () -> ::Array[::JobPostingSkill]
+
+    def replace: (::Array[::JobPostingSkill]) -> void
+    def delete: (*::JobPostingSkill | [ ::String, ::String ]) -> ::Array[::JobPostingSkill]
+    def destroy: (*::JobPostingSkill | [ ::String, ::String ]) -> ::Array[::JobPostingSkill]
+    def <<: (*::JobPostingSkill | ::Array[::JobPostingSkill]) -> self
+    def prepend: (*::JobPostingSkill | ::Array[::JobPostingSkill]) -> self
+  end
+end
+
+class ::ApplicationRecord < ::ActiveRecord::Base
+end
+class ::JobPosting < ::ApplicationRecord
+end
