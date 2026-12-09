@@ -194,7 +194,7 @@ GEM
       net-pop
       net-smtp
     marcel (1.2.1)
-    mcp (1.11.0)
+    mcp (1.12.0)
       json_schemer (>= 2.4)
     mini_magick (5.4.0)
       logger
@@ -416,7 +416,7 @@ DEPENDENCIES
   image_processing (~> 1.2)
   jwt (~> 3.3)
   kamal
-  mcp (~> 1.11)
+  mcp (~> 1.12)
   pg (~> 1.1)
   puma (>= 5.0)
   rails (~> 8.1.4, >= 8.1.4.1)
