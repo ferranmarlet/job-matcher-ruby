@@ -48,7 +48,7 @@ group :development, :test do
   gem "steep", require: false
 end
 
-gem "aws-sdk-rds", "~> 1.337"
+gem "aws-sdk-rds", "~> 1.340"
 
 gem "aws-sdk-s3", "~> 1.245"
 gem "aws-sdk-bedrockruntime", "~> 1.98"
