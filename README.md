@@ -57,26 +57,30 @@ Access tokens expire after 60 minutes, so the header must then be replaced with 
 
 ## Infrastructure
 
-The `terraform/` stack runs in AWS `eu-west-1` (environment `dev`) next to jobscan. It reads jobscan's local state (`jobscan_state_path`), so **apply the jobscan stack first**.
+The `terraform/` stack runs in AWS `eu-west-1` (environment `dev`) on jobscan's ECS cluster and EC2 instance, so it has no instance or public IP of its own. It reads jobscan's local state (`jobscan_state_path`), so **apply the jobscan stack first**.
 
 | Component | Details |
 |---|---|
-| **Web server** | ECS service on its own EC2 instance (`t3.micro`, Auto Scaling group fixed at 1) in jobscan's public subnet. No inbound rules: reach it through SSM port forwarding on port 80. |
-| **Batch matching** | Fargate task running `bin/rails job_matching:run`, started by an EventBridge Scheduler schedule. The schedule is `DISABLED` until a manual run has worked (`matching_schedule_state`). |
+| **Web server** | ECS service on jobscan's EC2 instance, on port 8081. No security group allows inbound traffic to that port: reach it through SSM port forwarding. |
+| **Batch matching** | ECS task on the same instance running `bin/rails job_matching:run`, started by an EventBridge Scheduler schedule. The schedule is `DISABLED` until a manual run has worked (`matching_schedule_state`). |
 | **Database** | jobscan's RDS instance, as the read-only user `job_matcher_app` with IAM authentication (`DB_IAM_AUTH=true`, see `config/initializers/rds_iam_authentication.rb`). |
 | **Permissions** | Read resumes from jobscan's S3 bucket, invoke the Bedrock inference profile `bedrock_inference_profile_id`, and send email through SES from `ses_sender_email`. |
 | **Secrets** | `RAILS_MASTER_KEY`, from a Secrets Manager secret whose value is set by hand. |
 
+The app only runs while jobscan's environment is up: start and stop both with jobscan's `scripts/start_environment.sh` and `scripts/stop_environment.sh`. A scheduled matching run is skipped if the environment is stopped.
+
 ### First-time setup
 
-1. Add the address the results are sent from to `terraform/dev.tfvars`. While the SES account is in the sandbox, also list every recipient:
+1. jobscan's instance needs at least 2 GiB of memory to run both apps. In `../jobscan/terraform/main.tf`, set `instance_type = "t3.small"` in `aws_launch_template.ecs_lt` and apply that stack. A running instance keeps its old type until jobscan's environment is stopped and started again.
+
+2. Add the address the results are sent from to `terraform/dev.tfvars`. While the SES account is in the sandbox, also list every recipient:
    ```hcl
    ses_sender_email     = "<sender address>"
    ses_recipient_emails = ["<recipient address>"]
    ```
    SES emails each address a verification link, which must be clicked before it can send or receive.
 
-2. Create the image repository, push the image, then create everything else:
+3. Create the image repository, push the image, then create everything else:
    ```sh
    terraform -chdir=terraform init
    terraform -chdir=terraform apply -var-file=dev.tfvars -target=aws_ecr_repository.app -target=aws_secretsmanager_secret.rails_master_key
@@ -89,7 +93,7 @@ The `terraform/` stack runs in AWS `eu-west-1` (environment `dev`) next to jobsc
    terraform -chdir=terraform apply -var-file=dev.tfvars
    ```
 
-3. Create the database user, as described in "Setting up the database user" below.
+4. Create the database user, as described in "Setting up the database user" below.
 
 ### Setting up the database user
 
@@ -162,7 +166,7 @@ INSTANCE_ID=$(aws ec2 describe-instances --region eu-west-1 \
 
 aws ssm start-session --region eu-west-1 --target "$INSTANCE_ID" \
   --document-name AWS-StartPortForwardingSession \
-  --parameters '{"portNumber":["80"],"localPortNumber":["3000"]}'
+  --parameters '{"portNumber":["8081"],"localPortNumber":["3000"]}'
 ```
 
 The app is then at http://localhost:3000.

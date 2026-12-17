@@ -1,22 +1,3 @@
-# No inbound rules: the web server is private, reach it through SSM port forwarding.
-resource "aws_security_group" "app" {
-  name        = "${local.name}-sg"
-  description = "job-matcher web server and batch tasks"
-  vpc_id      = local.vpc_id
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-    description = "Allow all outbound"
-  }
-}
-
-resource "aws_ecs_cluster" "main" {
-  name = "${local.name}-cluster"
-}
-
 resource "aws_ecr_repository" "app" {
   name                 = local.name
   image_tag_mutability = "MUTABLE"
@@ -51,56 +32,6 @@ resource "aws_cloudwatch_log_group" "app" {
 # Value set by hand from config/master.key, so it never reaches the Terraform state
 resource "aws_secretsmanager_secret" "rails_master_key" {
   name = "${local.name}/rails-master-key"
-}
-
-# --- EC2 host for the web server ---
-data "aws_ssm_parameter" "ecs_ami" {
-  name = "/aws/service/ecs/optimized-ami/amazon-linux-2023/recommended/image_id"
-}
-
-resource "aws_launch_template" "ecs" {
-  name_prefix   = "${local.name}-lt"
-  image_id      = data.aws_ssm_parameter.ecs_ami.value
-  instance_type = var.instance_type
-
-  iam_instance_profile {
-    name = aws_iam_instance_profile.ecs_instance.name
-  }
-
-  # Public IP for outbound traffic only: the VPC has no NAT gateway
-  network_interfaces {
-    associate_public_ip_address = true
-    security_groups             = [aws_security_group.app.id, local.jobscan_app_security_group]
-  }
-
-  metadata_options {
-    http_tokens = "required"
-  }
-
-  user_data = base64encode(<<-EOF
-    #!/bin/bash
-    echo ECS_CLUSTER=${aws_ecs_cluster.main.name} >> /etc/ecs/ecs.config
-  EOF
-  )
-}
-
-resource "aws_autoscaling_group" "ecs" {
-  name                = "${local.name}-asg"
-  desired_capacity    = 1
-  min_size            = 1
-  max_size            = 1
-  vpc_zone_identifier = [local.public_subnet_id]
-
-  launch_template {
-    id      = aws_launch_template.ecs.id
-    version = "$Latest"
-  }
-
-  tag {
-    key                 = "Name"
-    value               = "${local.name}-web"
-    propagate_at_launch = true
-  }
 }
 
 # --- Task definitions ---
@@ -148,12 +79,12 @@ resource "aws_ecs_task_definition" "web" {
   container_definitions = jsonencode([{
     name      = "web"
     image     = local.image
-    cpu       = 1024
-    memory    = 768
+    cpu       = 512
+    memory    = 512
     essential = true
     portMappings = [{
       containerPort = var.container_port
-      hostPort      = var.container_port
+      hostPort      = var.host_port
       protocol      = "tcp"
     }]
     environment      = local.app_environment
@@ -164,16 +95,16 @@ resource "aws_ecs_task_definition" "web" {
 
 resource "aws_ecs_task_definition" "matching" {
   family                   = "${var.project_name}-matching"
-  network_mode             = "awsvpc"
-  requires_compatibilities = ["FARGATE"]
-  cpu                      = 512
-  memory                   = 1024
+  network_mode             = "bridge"
+  requires_compatibilities = ["EC2"]
   execution_role_arn       = aws_iam_role.task_execution.arn
   task_role_arn            = aws_iam_role.app_task.arn
 
   container_definitions = jsonencode([{
     name             = "matching"
     image            = local.image
+    cpu              = 512
+    memory           = 512
     essential        = true
     command          = ["./bin/rails", "job_matching:run"]
     environment      = local.app_environment
@@ -182,9 +113,11 @@ resource "aws_ecs_task_definition" "matching" {
   }])
 }
 
+# Runs on jobscan's instance, which shares its access to RDS. Nothing allows inbound traffic to
+# host_port, so the MCP server is only reachable through SSM port forwarding.
 resource "aws_ecs_service" "web" {
   name            = "${local.name}-web"
-  cluster         = aws_ecs_cluster.main.id
+  cluster         = data.aws_ecs_cluster.jobscan.arn
   task_definition = aws_ecs_task_definition.web.arn
   desired_count   = 1
   launch_type     = "EC2"
@@ -207,18 +140,12 @@ resource "aws_scheduler_schedule" "matching" {
   }
 
   target {
-    arn      = aws_ecs_cluster.main.arn
+    arn      = data.aws_ecs_cluster.jobscan.arn
     role_arn = aws_iam_role.scheduler.arn
 
     ecs_parameters {
       task_definition_arn = aws_ecs_task_definition.matching.arn_without_revision
-      launch_type         = "FARGATE"
-
-      network_configuration {
-        subnets          = [local.public_subnet_id]
-        security_groups  = [aws_security_group.app.id, local.jobscan_app_security_group]
-        assign_public_ip = true
-      }
+      launch_type         = "EC2"
     }
 
     retry_policy {

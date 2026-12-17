@@ -4,7 +4,8 @@ output "ecr_repository_url" {
 }
 
 output "ecs_cluster_name" {
-  value = aws_ecs_cluster.main.name
+  description = "jobscan's ECS cluster, which the app runs on"
+  value       = data.aws_ecs_cluster.jobscan.cluster_name
 }
 
 output "web_service_name" {
@@ -12,8 +13,8 @@ output "web_service_name" {
 }
 
 output "asg_name" {
-  description = "Auto Scaling group name, used to find the instance for SSM port forwarding"
-  value       = aws_autoscaling_group.ecs.name
+  description = "jobscan's Auto Scaling group, used to find the instance for SSM port forwarding"
+  value       = data.aws_autoscaling_group.jobscan.name
 }
 
 output "matching_task_definition" {
@@ -29,4 +30,9 @@ output "rails_master_key_secret_id" {
 output "rds_iam_db_user" {
   description = "Database user to create by hand on the jobscan RDS instance"
   value       = var.db_app_username
+}
+
+output "web_host_port" {
+  description = "Port of the instance to forward to reach the web server"
+  value       = var.host_port
 }

@@ -17,7 +17,7 @@ variable "environment" {
 }
 
 variable "jobscan_state_path" {
-  description = "Path to the jobscan stack's local state file, which owns the VPC, RDS and the resumes bucket"
+  description = "Path to the jobscan stack's local state file, which owns the ECS cluster, RDS and the resumes bucket"
   type        = string
   default     = "../../jobscan/terraform/terraform.tfstate"
 }
@@ -34,12 +34,6 @@ variable "db_app_username" {
   default     = "job_matcher_app"
 }
 
-variable "instance_type" {
-  description = "EC2 instance type that runs the web server"
-  type        = string
-  default     = "t3.micro"
-}
-
 variable "container_image_tag" {
   description = "Tag of the image in the ECR repository to deploy"
   type        = string
@@ -50,6 +44,12 @@ variable "container_port" {
   description = "Port Thruster listens on inside the container"
   type        = number
   default     = 80
+}
+
+variable "host_port" {
+  description = "Port the web server uses on jobscan's instance, where jobscan's API already uses 8080"
+  type        = number
+  default     = 8081
 }
 
 variable "bedrock_inference_profile_id" {
