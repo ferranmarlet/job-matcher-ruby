@@ -71,7 +71,7 @@ The app only runs while jobscan's environment is up: start and stop both with jo
 
 ### First-time setup
 
-1. jobscan's instance needs at least 2 GiB of memory to run both apps. In `../jobscan/terraform/main.tf`, set `instance_type = "t3.small"` in `aws_launch_template.ecs_lt` and apply that stack. A running instance keeps its old type until jobscan's environment is stopped and started again.
+1. jobscan's instance needs at least 2 GiB of memory to run both apps. In `../jobscan/terraform/main.tf`, set `instance_type = "t3.small"` in `aws_launch_template.ecs_lt` and apply that stack. The plan of this stack fails until then. A running instance keeps its old type until jobscan's environment is stopped and started again.
 
 2. Add the address the results are sent from to `terraform/dev.tfvars`. While the SES account is in the sandbox, also list every recipient:
    ```hcl

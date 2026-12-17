@@ -25,6 +25,14 @@ data "aws_autoscaling_group" "jobscan" {
   name = data.terraform_remote_state.jobscan.outputs.asg_name
 }
 
+data "aws_launch_template" "jobscan" {
+  id = data.aws_autoscaling_group.jobscan.launch_template[0].id
+}
+
+data "aws_ec2_instance_type" "jobscan" {
+  instance_type = data.aws_launch_template.jobscan.instance_type
+}
+
 locals {
   name    = "${var.project_name}-${var.environment}"
   db_host = data.aws_db_instance.jobscan.address

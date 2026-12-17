@@ -126,6 +126,14 @@ resource "aws_ecs_service" "web" {
   # so stop the old task before starting the new one.
   deployment_minimum_healthy_percent = 0
   deployment_maximum_percent         = 100
+
+  lifecycle {
+    # On a 1 GiB instance this task could take the memory jobscan's own task needs to start
+    precondition {
+      condition     = data.aws_ec2_instance_type.jobscan.memory_size >= 2048
+      error_message = "jobscan's instance type (${data.aws_launch_template.jobscan.instance_type}) needs at least 2 GiB of memory to also run job-matcher. Change it to t3.small in jobscan's terraform/main.tf and apply that stack first."
+    }
+  }
 }
 
 # --- Scheduled batch matching ---
