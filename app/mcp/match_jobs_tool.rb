@@ -16,7 +16,7 @@ class MatchJobsTool < ApplicationTool
     def call(server_context:, user_email: nil, since: nil, send_email: false)
       reporting_input_errors(user_email) do
         results = JobMatching::Run.new(user_email: user_email, since: parse_date(since)).call
-        undelivered = send_email ? MatchResultsMailer.deliver_matches(results) : []
+        undelivered = send_email ? MatchResultsMailer.deliver_matches(results) : [] #: Array[JobMatching::UserMatches]
         json_response(results.as_json, note: undelivered_note(undelivered))
       end
     end

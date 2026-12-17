@@ -49,8 +49,11 @@ class CognitoAccessTokenVerifier < MCP::Server::OAuth::TokenVerifier
 
   def download_jwks
     uri = URI("#{@issuer}/.well-known/jwks.json")
-    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true,
-      open_timeout: JWKS_TIMEOUT_SECONDS, read_timeout: JWKS_TIMEOUT_SECONDS) { |http| http.get(uri.path) }
+    host, path = uri.host, uri.path
+    raise ArgumentError, "Invalid issuer URL: #{@issuer}" unless host && path
+
+    response = Net::HTTP.start(host, uri.port, use_ssl: true,
+      open_timeout: JWKS_TIMEOUT_SECONDS, read_timeout: JWKS_TIMEOUT_SECONDS) { |http| http.get(path) }
     response.value
     JSON.parse(response.body)
   end

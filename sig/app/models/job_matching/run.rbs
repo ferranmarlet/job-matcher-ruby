@@ -19,6 +19,6 @@ module JobMatching
     def users: () -> Array[::User]
     def job_postings: (?including_ids: Array[untyped]) -> ::JobPosting::ActiveRecord_Relation
     def match_user: (::User user, Array[::JobPosting] postings) -> UserMatches
-    def with_failures_reported: (::User user) { () -> Array[Match] } -> UserMatches
+    def with_failures_reported: (::User user) { (::Resume resume) -> Array[Match] } -> UserMatches
   end
 end

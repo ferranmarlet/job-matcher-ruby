@@ -19,6 +19,9 @@ class ApplicationTool < MCP::Tool
     end
 
     def parse_date(value)
+      if !value
+        return nil
+      end
       value.presence && Date.iso8601(value)
     end
 

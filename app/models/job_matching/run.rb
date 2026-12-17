@@ -20,9 +20,9 @@ module JobMatching
       user = users.first
       postings = job_postings(including_ids: previous_matches.map { |match| match["job_posting_id"] }).to_a
 
-      with_failures_reported(user) do
+      with_failures_reported(user) do |resume|
         matcher.refine(
-          resume_pdf: resume_storage.download(user.resume),
+          resume_pdf: resume_storage.download(resume),
           job_postings: postings,
           previous_matches: previous_matches,
           feedback: feedback
@@ -51,17 +51,18 @@ module JobMatching
     end
 
     def match_user(user, postings)
-      with_failures_reported(user) do
+      with_failures_reported(user) do |resume|
         next [] if postings.empty?
 
-        matcher.match(resume_pdf: resume_storage.download(user.resume), job_postings: postings)
+        matcher.match(resume_pdf: resume_storage.download(resume), job_postings: postings)
       end
     end
 
     def with_failures_reported(user)
-      return UserMatches.skipped(user, "User has no resume") if user.resume.nil?
+      resume = user.resume
+      return UserMatches.skipped(user, "User has no resume") if resume.nil?
 
-      UserMatches.matched(user, yield)
+      UserMatches.matched(user, yield(resume))
     rescue ResumeStorage::UnusableResumeError, Aws::Errors::ServiceError, Seahorse::Client::NetworkingError,
            Matcher::InvalidResponseError => error
       Rails.logger.error("Matching failed for user #{user.id}: #{error.class}: #{error.message}")
