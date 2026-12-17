@@ -1,0 +1,3 @@
+class JobPosting
+  OPEN_STATUS: String
+end
