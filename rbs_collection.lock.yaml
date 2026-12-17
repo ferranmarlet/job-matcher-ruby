@@ -325,6 +325,10 @@ gems:
   version: '0'
   source:
     type: stdlib
+- name: net-http
+  version: '0'
+  source:
+    type: stdlib
 - name: net-imap
   version: '0.6'
   source:

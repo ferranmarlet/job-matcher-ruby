@@ -17,3 +17,7 @@ path: .gem_rbs_collection
 #   # If you want to avoid installing rbs files for gems, you can specify them here.
 #   - name: GEM_NAME
 #     ignore: true
+
+gems:
+  # Standard library, so Bundler does not list it for the collection to find.
+  - name: net-http
