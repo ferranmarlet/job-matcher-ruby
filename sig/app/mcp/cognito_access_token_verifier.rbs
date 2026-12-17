@@ -1,0 +1,26 @@
+class CognitoAccessTokenVerifier < MCP::Server::OAuth::TokenVerifier
+  type claims = Hash[String, untyped]
+  type jwks = Hash[String, untyped]
+
+  REQUIRED_GROUP: String
+  JWKS_REFETCH_COOLDOWN: ActiveSupport::Duration
+  JWKS_TIMEOUT_SECONDS: Integer
+
+  @issuer: String
+  @client_id: String
+  @jwks_fetcher: ^() -> jwks
+  @mutex: Mutex
+  @jwks: jwks?
+  @jwks_fetched_at: (ActiveSupport::TimeWithZone | Time)?
+
+  def initialize: (issuer: String, client_id: String, ?jwks_fetcher: (^() -> jwks)?) -> void
+
+  def verify: (String token) -> MCP::Server::OAuth::AccessToken
+
+  private
+
+  def issued_to_this_client?: (claims claims) -> bool
+  def in_required_group?: (claims claims) -> bool
+  def jwks: (?Hash[Symbol, untyped] options) -> jwks
+  def download_jwks: () -> jwks
+end

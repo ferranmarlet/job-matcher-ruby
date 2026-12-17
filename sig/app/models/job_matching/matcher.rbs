@@ -1,0 +1,39 @@
+module JobMatching
+  class Matcher
+    class InvalidResponseError < StandardError
+    end
+
+    type reported_match = Hash[String, untyped]
+
+    DEFAULT_MODEL_ID: String
+    HTTP_READ_TIMEOUT_SECONDS: Integer
+    MAX_TOKENS: Integer
+    MINIMUM_SCORE: Integer
+    TOOL_NAME: String
+    SYSTEM_PROMPT: String
+    TOOL_SPEC: Hash[Symbol, untyped]
+
+    @client: Aws::BedrockRuntime::Client
+    @model_id: String
+
+    def initialize: (?client: Aws::BedrockRuntime::Client, ?model_id: String) -> void
+
+    def match: (resume_pdf: String, job_postings: Array[::JobPosting]) -> Array[Match]
+    def refine: (
+      resume_pdf: String,
+      job_postings: Array[::JobPosting],
+      previous_matches: Array[reported_match],
+      feedback: String
+    ) -> Array[Match]
+
+    private
+
+    def postings_prompt: (Array[::JobPosting] job_postings) -> String
+    def describe: (::JobPosting posting) -> Hash[Symbol, untyped]
+    def salary_range: (::JobPosting posting) -> String?
+    def request_matches: (String resume_pdf, Array[::JobPosting] job_postings, String prompt) -> Array[Match]
+    def reported_matches: (untyped response) -> Array[reported_match]
+    def to_matches: (Array[reported_match] reported, Hash[untyped, ::JobPosting] postings_by_id) -> Array[Match]
+    def build_match: (reported_match reported, ::JobPosting? job_posting) -> Match?
+  end
+end

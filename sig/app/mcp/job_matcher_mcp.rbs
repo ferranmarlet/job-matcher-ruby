@@ -1,0 +1,10 @@
+module JobMatcherMcp
+  TOOLS: Array[singleton(ApplicationTool)]
+
+  self.@transport: MCP::Server::Transports::StreamableHTTPTransport?
+  self.@token_verifier: MCP::Server::OAuth::TokenVerifier?
+
+  def self.transport: () -> MCP::Server::Transports::StreamableHTTPTransport
+  def self.token_verifier: () -> MCP::Server::OAuth::TokenVerifier
+  def self.token_verifier=: (MCP::Server::OAuth::TokenVerifier? verifier) -> void
+end

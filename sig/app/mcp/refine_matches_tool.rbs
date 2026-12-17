@@ -1,0 +1,9 @@
+class RefineMatchesTool < ApplicationTool
+  def self.call: (
+    server_context: untyped,
+    user_email: String,
+    previous_matches: Array[Hash[Symbol, untyped]],
+    feedback: String,
+    ?since: String?
+  ) -> MCP::Tool::Response
+end

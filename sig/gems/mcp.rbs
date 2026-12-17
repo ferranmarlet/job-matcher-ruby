@@ -1,0 +1,77 @@
+# The mcp gem ships no signatures; this covers only the API the app uses.
+module MCP
+  class Tool
+    def self.tool_name: (?String value) -> String?
+    def self.description: (?String value) -> String?
+    def self.input_schema: (?Hash[Symbol, untyped] value) -> untyped
+    def self.call: (?) -> Response
+
+    class Response
+      attr_reader content: Array[Hash[Symbol, untyped]]
+
+      def initialize: (?Array[Hash[Symbol, untyped]]? content, ?error: bool, ?structured_content: untyped, ?meta: untyped) -> void
+      def error?: () -> bool
+    end
+  end
+
+  class Server
+    def initialize: (name: String, version: String, tools: Array[singleton(Tool)], **untyped) -> void
+
+    module Transports
+      class StreamableHTTPTransport
+        def initialize: (
+          Server server,
+          ?stateless: bool,
+          ?enable_json_response: bool,
+          ?serve_subscriptions_listen: bool,
+          ?token_verifier: OAuth::TokenVerifier?,
+          **untyped
+        ) -> void
+
+        def call: (Hash[String, untyped] env) -> [ Integer, Hash[String, String], untyped ]
+      end
+    end
+
+    module OAuth
+      class Error < StandardError
+        attr_reader error_code: String
+      end
+
+      class InvalidTokenError < Error
+        def initialize: (?String message) -> void
+      end
+
+      class InsufficientScopeError < Error
+        attr_reader required_scopes: Array[String]
+
+        def initialize: (?String message, ?required_scopes: Array[String]) -> void
+      end
+
+      class TokenVerifier
+        def verify: (String token) -> AccessToken
+      end
+
+      class AccessToken
+        attr_reader token: String
+        attr_reader client_id: String?
+        attr_reader scopes: Array[String]
+        attr_reader expires_at: Integer?
+        attr_reader subject: String?
+        attr_reader issuer: String?
+        attr_reader claims: Hash[String, untyped]
+
+        def initialize: (
+          token: String,
+          ?client_id: String?,
+          ?scopes: Array[String],
+          ?expires_at: Integer?,
+          ?subject: String?,
+          ?issuer: String?,
+          ?audience: (String | Array[String])?,
+          ?resource: String?,
+          ?claims: Hash[String, untyped]
+        ) -> void
+      end
+    end
+  end
+end

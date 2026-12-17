@@ -1,0 +1,16 @@
+module JobMatching
+  class ResumeStorage
+    class UnusableResumeError < StandardError
+    end
+
+    MAX_BYTES: Integer
+    PDF_SIGNATURE: String
+
+    @client: Aws::S3::Client
+    @bucket: String
+
+    def initialize: (?client: Aws::S3::Client, ?bucket: String) -> void
+
+    def download: (::Resume resume) -> String
+  end
+end

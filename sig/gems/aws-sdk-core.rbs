@@ -1,0 +1,10 @@
+# Missing from the signatures shipped with aws-sdk-core.
+module Seahorse
+  module Client
+    class NetworkingError < StandardError
+      attr_reader original_error: Exception
+
+      def initialize: (Exception error, ?String? msg) -> void
+    end
+  end
+end

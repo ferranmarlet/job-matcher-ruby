@@ -1,0 +1,24 @@
+module JobMatching
+  class Run
+    DEFAULT_LOOKBACK: ActiveSupport::Duration
+
+    @user_email: String?
+    @since: untyped
+    @matcher: Matcher?
+    @resume_storage: ResumeStorage?
+
+    def initialize: (?user_email: String?, ?since: Date?, ?matcher: Matcher?, ?resume_storage: ResumeStorage?) -> void
+
+    def call: () -> Array[UserMatches]
+    def refine: (previous_matches: Array[Matcher::reported_match], feedback: String) -> UserMatches
+
+    private
+
+    def matcher: () -> Matcher
+    def resume_storage: () -> ResumeStorage
+    def users: () -> Array[::User]
+    def job_postings: (?including_ids: Array[untyped]) -> ::JobPosting::ActiveRecord_Relation
+    def match_user: (::User user, Array[::JobPosting] postings) -> UserMatches
+    def with_failures_reported: (::User user) { () -> Array[Match] } -> UserMatches
+  end
+end

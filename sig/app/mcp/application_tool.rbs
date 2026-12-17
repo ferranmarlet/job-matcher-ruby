@@ -1,0 +1,8 @@
+class ApplicationTool < MCP::Tool
+  SINCE_PROPERTY: Hash[Symbol, String]
+
+  def self.json_response: (untyped payload, ?note: String?) -> MCP::Tool::Response
+  def self.error_response: (String message) -> MCP::Tool::Response
+  def self.parse_date: (String? value) -> Date?
+  def self.reporting_input_errors: (String? user_email) { () -> MCP::Tool::Response } -> MCP::Tool::Response
+end

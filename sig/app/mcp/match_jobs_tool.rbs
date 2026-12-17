@@ -1,0 +1,5 @@
+class MatchJobsTool < ApplicationTool
+  def self.call: (server_context: untyped, ?user_email: String?, ?since: String?, ?send_email: bool) -> MCP::Tool::Response
+
+  def self.undelivered_note: (Array[JobMatching::UserMatches] undelivered) -> String?
+end

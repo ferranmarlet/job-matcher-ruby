@@ -1,0 +1,5 @@
+# Missing from the date signatures shipped with rbs.
+class Date
+  class Error < ArgumentError
+  end
+end

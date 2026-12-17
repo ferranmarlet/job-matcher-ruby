@@ -1,0 +1,11 @@
+class MatchResultsMailer < ApplicationMailer
+  @matches: Array[JobMatching::Match]
+
+  def self.deliver_matches: (Array[JobMatching::UserMatches] results) -> Array[JobMatching::UserMatches]
+
+  def results: () -> Mail::Message
+
+  private
+
+  def subject_for: (Integer count) -> String
+end
